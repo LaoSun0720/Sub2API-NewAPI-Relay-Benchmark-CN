@@ -19,7 +19,7 @@
 | DeepSeek 开放平台 | platform.deepseek.com | 按量计费 | 核对调用量与异常消费 |
 | 阿里云百炼 | bailian.console.aliyun.com | 按量计费 | 核实访问控制和项目账单 |
 
-核对自 [AIBuy 工具目录](https://aibuy.top/?view=tools)，北京时间 2026-12-26 21:48:24 至 21:48:34。目录及记录会更新，具体状态以原页面为准。
+核对自 [AIBuy 工具目录](https://aibuy.top/tools)，北京时间 2026-12-26 21:48:24 至 21:48:34。目录及记录会更新，具体状态以原页面为准。
 
 可回查的页面有[OpenAI 开放平台](https://aibuy.top/share/tool/platform-openai)、[Claude 开放平台](https://aibuy.top/share/tool/platform-claude)、[DeepSeek 开放平台](https://aibuy.top/share/tool/platform-deepseek)、[阿里云百炼](https://aibuy.top/share/tool/platform-qwen)。
 

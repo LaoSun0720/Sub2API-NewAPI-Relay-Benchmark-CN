@@ -20,7 +20,7 @@
 | Google Gemini API | ai.google.dev | 按量计费 | 核对请求发往谁的项目与区域 |
 | Cloudflare Workers AI | developers.cloudflare.com | 按量计费 | 另查平台日志处理与分包范围 |
 
-核对自 [AIBuy 工具目录](https://aibuy.top/?view=tools)，北京时间 2026-12-26 21:48:22 至 21:48:30。目录及记录会更新，具体状态以原页面为准。
+核对自 [AIBuy 工具目录](https://aibuy.top/tools)，北京时间 2026-12-26 21:48:22 至 21:48:30。目录及记录会更新，具体状态以原页面为准。
 
 可回查的页面有[OpenAI 开放平台](https://aibuy.top/share/tool/platform-openai)、[Google Gemini API](https://aibuy.top/share/tool/platform-google)、[Cloudflare Workers AI](https://aibuy.top/share/tool/platform-workersai)。
 

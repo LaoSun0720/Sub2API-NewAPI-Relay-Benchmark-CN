@@ -32,7 +32,7 @@
 | Veridrop | veridrop.org | 比较跨时段的测试结果 |
 | 真测 Ztest | ztest.ai | 保存无敏感信息的测试记录 |
 
-核对自 [AIBuy 工具目录](https://aibuy.top/?view=tools)，北京时间 2026-12-26 21:43:35。目录及记录会更新，具体状态以原页面为准。
+核对自 [AIBuy 工具目录](https://aibuy.top/tools)，北京时间 2026-12-26 21:43:35。目录及记录会更新，具体状态以原页面为准。
 
 可回查的页面有[模型检测分类](https://aibuy.top/share/tool/verify-llmtest)。
 

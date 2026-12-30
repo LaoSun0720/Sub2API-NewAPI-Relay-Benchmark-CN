@@ -20,7 +20,7 @@
 | d5 | 2.4 | 6.75 | 0 | 0 |
 | 熊猫 | 1.9 | 未标明 | 0 | 0 |
 
-抽样自 [AIBuy 渠道行情](https://aibuy.top/?view=paofu)，北京时间 2026-12-26 21:47:17 至 21:47:25。挂牌与库存随时变动，非成交或结算凭证。
+抽样自 [AIBuy 渠道行情](https://aibuy.top/paofu)，北京时间 2026-12-26 21:47:17 至 21:47:25。挂牌与库存随时变动，非成交或结算凭证。
 
 可回查的页面有[suphive](https://aibuy.top/share/paofu/pf_suphive)、[d5](https://aibuy.top/share/paofu/pf_d5)、[熊猫](https://aibuy.top/share/paofu/pf_panda)。
 

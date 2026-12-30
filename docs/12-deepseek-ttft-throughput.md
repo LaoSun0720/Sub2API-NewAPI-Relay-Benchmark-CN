@@ -19,7 +19,7 @@
 | 阿里云百炼 | bailian.console.aliyun.com | 按量计费 | 核对服务区域、版本和配额 |
 | Cloudflare Workers AI | developers.cloudflare.com | 按量计费 | 确认是否有目标模型及所用计费单位 |
 
-核对自 [AIBuy 工具目录](https://aibuy.top/?view=tools)，北京时间 2026-12-26 21:48:24 至 21:48:43。目录及记录会更新，具体状态以原页面为准。
+核对自 [AIBuy 工具目录](https://aibuy.top/tools)，北京时间 2026-12-26 21:48:24 至 21:48:43。目录及记录会更新，具体状态以原页面为准。
 
 可回查的页面有[DeepSeek](https://aibuy.top/share/tool/catalog-3aca118931f90f9a6e)、[DeepSeek 开放平台](https://aibuy.top/share/tool/platform-deepseek)、[阿里云百炼](https://aibuy.top/share/tool/platform-qwen)、[Cloudflare Workers AI](https://aibuy.top/share/tool/platform-workersai)。
 

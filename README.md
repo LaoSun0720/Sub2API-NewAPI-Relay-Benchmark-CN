@@ -1,18 +1,18 @@
 # Sub2API / NewAPI / OneAPI 上游选台、账单对账与模型验真手册
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![实时跑付行情](https://img.shields.io/badge/AIBuy-24家跑付渠道实时行情-0284c7)](https://aibuy.top/?view=paofu)
-[![模型验真导航](https://img.shields.io/badge/AIBuy-15款模型真伪检测工具-16a34a)](https://aibuy.top/?view=tools&category=model-verification)
+[![实时跑付行情](https://img.shields.io/badge/AIBuy-24家跑付渠道实时行情-0284c7)](https://aibuy.top/paofu)
+[![模型验真导航](https://img.shields.io/badge/AIBuy-15款模型真伪检测工具-16a34a)](https://aibuy.top/tools/model-verification)
 
 面向自建 **Sub2API / NewAPI / OneAPI** 网关站长、**Claude Code / Cursor / Codex** 重度开发者与企业 API 采购人员的开源实操仓库：
 
 1. **零依赖本机核验脚本 [`relay_verifier.py`](relay_verifier.py)**：纯 Python 标准库编写，无需把生产 API Key 提交给陌生第三方测试网站，直接在本机完成结构化遵循测试、延迟采样，以及「输入 + 输出 + Prompt Cache 读写 + 失败重试损耗」真实综合成本对比。
 2. **11 篇深度对账与防扣量指南（[`docs/`](docs/)）**：涵盖中转站低倍率拆解、5 组可复现模型盲测题、Claude Code 缓存账单核算、DeepSeek R1/V3 首字延迟（TTFT）与吞吐评测、封闭跑付台子邀请准入与结算账本核验。
 3. **实时公开数据源联动**：
-   - 跑付台子 / 上游渠道实时挂牌汇率与稳/掉号社区反馈：https://aibuy.top/?view=paofu
-   - API / Token / 算力源头供需对接看板：https://aibuy.top/?view=matching
-   - 15 款公开模型真伪与降智检测工具导航：https://aibuy.top/?view=tools&category=model-verification
-   - 历史跑路中转站与高危收款主体黑名单查询：https://aibuy.top/?view=risk
+   - 跑付台子 / 上游渠道实时挂牌汇率与稳/掉号社区反馈：https://aibuy.top/paofu
+   - API / Token / 算力源头供需对接看板：https://aibuy.top/
+   - 15 款公开模型真伪与降智检测工具导航：https://aibuy.top/tools/model-verification
+   - 历史跑路中转站与高危收款主体黑名单查询：https://aibuy.top/risk
    - 在 Claude Code / Cursor 内通过 MCP 直接查行情：https://github.com/LaoSun0720/aibuy-mcp-client
 
 ---

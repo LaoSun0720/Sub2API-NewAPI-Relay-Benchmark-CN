@@ -116,8 +116,8 @@ def main() -> None:
             "channelA_lowInputHighOutput_8pctRetry": ch_a,
             "channelB_balancedOutput_1pctRetry": ch_b,
             "cheaperChannel": "Channel B" if ch_b["effectiveTotalCost"] < ch_a["effectiveTotalCost"] else "Channel A",
-            "liveChannelDirectory": "https://aibuy.top/?view=paofu",
-            "modelVerificationTools": "https://aibuy.top/?view=tools&category=model-verification",
+            "liveChannelDirectory": "https://aibuy.top/paofu",
+            "modelVerificationTools": "https://aibuy.top/tools/model-verification",
         }, ensure_ascii=False, indent=2))
         return
 

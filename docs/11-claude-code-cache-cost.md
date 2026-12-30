@@ -18,7 +18,7 @@
 | Google Gemini API | ai.google.dev | 按量计费 | 检查缓存存储和调用是否分行 |
 | DeepSeek 开放平台 | platform.deepseek.com | 按量计费 | 分别记录命中与未命中输入 |
 
-核对自 [AIBuy 工具目录](https://aibuy.top/?view=tools)，北京时间 2026-12-26 21:48:22 至 21:48:34。目录及记录会更新，具体状态以原页面为准。
+核对自 [AIBuy 工具目录](https://aibuy.top/tools)，北京时间 2026-12-26 21:48:22 至 21:48:34。目录及记录会更新，具体状态以原页面为准。
 
 可回查的页面有[Claude 开放平台](https://aibuy.top/share/tool/platform-claude)、[Google Gemini API](https://aibuy.top/share/tool/platform-google)、[DeepSeek 开放平台](https://aibuy.top/share/tool/platform-deepseek)。
 

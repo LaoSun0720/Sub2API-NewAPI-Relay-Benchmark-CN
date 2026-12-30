@@ -21,7 +21,7 @@
 | 004 | Claude | 1.6 元 | 6.7 | Pro、Team、Team Premium、Max 5x、Max 20x |
 | never | Gemini | 1.3 元（Ultra）、0.8 元（Pro） | 6.7 | Pro、Ultra |
 
-抽样自 [AIBuy 渠道行情](https://aibuy.top/?view=paofu)，北京时间 2026-12-26 21:47:20 至 21:47:51。挂牌与库存随时变动，非成交或结算凭证。
+抽样自 [AIBuy 渠道行情](https://aibuy.top/paofu)，北京时间 2026-12-26 21:47:20 至 21:47:51。挂牌与库存随时变动，非成交或结算凭证。
 
 可回查的页面有[d5](https://aibuy.top/share/paofu/pf_d5)、[suphive](https://aibuy.top/share/paofu/pf_suphive)、[004](https://aibuy.top/share/paofu/pf_004)、[never](https://aibuy.top/share/paofu/pf_never)。
 
