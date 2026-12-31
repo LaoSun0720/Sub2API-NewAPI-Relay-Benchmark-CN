@@ -1,6 +1,6 @@
 # 实时跑付号池行情与虚标/跑路黑名单档案
 
-> 自动同步时间：`2026-12-31 20:17 CST` ｜ 来源：[https://aibuy.top](https://aibuy.top)（仅作避坑核验与行情参考，**不含任何廉价第三方中转站推广**）
+> 自动同步时间：`2027-01-01 00:15 CST` ｜ 来源：[https://aibuy.top](https://aibuy.top)（仅作避坑核验与行情参考，**不含任何廉价第三方中转站推广**）
 
 ## 已核验黑名单档案（4 条）
 
@@ -11,7 +11,7 @@
 | `zH201__1` | “郝难人AI / 自动化凯哥”承诺随便退却偷改按次计费，拖延换 Sub2API 后注销拉黑跑路 | ¥20 | [证据 ↗](https://aibuy.top/share/risk/46) |
 | `ai.max66.xyz` | MaxAI / MaxAPI（ai.max66.xyz / lingzhan.xyz）虚假宣传自部署、涨价拒退、全员禁言且 4… | ¥388 | [证据 ↗](https://aibuy.top/share/risk/45) |
 
-## 已审核封闭跑付号池台子（24 家）
+## 已审核封闭跑付号池台子（25 家）
 
 | 跑付台子 | 模型 / 任务 | 结算单价参考 | 汇率 | 状态 |
 | --- | :---: | --- | :---: | :---: |
@@ -32,6 +32,7 @@
 | [腾讯 9002](https://aibuy.top/share/paofu/pf_tencent-9002) | Claude / Coding | 单价 2r/刀 | - | 运行稳定 |
 | [百度](https://aibuy.top/share/paofu/pf_baidu) | Claude / mixed | 单价 2.1r/刀 | 6.7 | 运行稳定 |
 | [美团（袋鼠）](https://aibuy.top/share/paofu/pf_pf-bb42fb) | Gemini / 蒸馏 | 单价 1.9r/刀 | - | 运行稳定 |
+| [饿了么](https://aibuy.top/share/paofu/pf_pf-6a0451) | Gemini / Coding | 单价 1.9r/刀 | 6.8 | 稳定 |
 | [107-3000](https://aibuy.top/share/paofu/pf_107-3000) | Claude / Coding | 单价 1.7r/刀 | - | 运行稳定 |
 | [polo](https://aibuy.top/share/paofu/pf_polo) | Claude / 蒸馏 | 单价 3r/刀 | 6.7 | 运行稳定 |
 | [快赢一号台子](https://aibuy.top/share/paofu/pf_quikwin-1) | Claude / Coding | 单价 1.9r/刀 | 6.7 | 运行稳定 |

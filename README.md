@@ -2,9 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![实时黑名单](https://img.shields.io/badge/AIBuy-防骗黑名单-4%20条-dc2626)](https://aibuy.top/risk)
-[![跑付行情](https://img.shields.io/badge/AIBuy-跑付号池-24%20家-0284c7)](https://aibuy.top/paofu)
+[![跑付行情](https://img.shields.io/badge/AIBuy-跑付号池-25%20家-0284c7)](https://aibuy.top/paofu)
 
-> 最近自动同步：`2026-12-31 20:17 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
+> 最近自动同步：`2027-01-01 00:15 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
 
 ## 一、10 秒本机检测 Claude API 是否偷乘 `billing_units`（1.69×–1.70×）
 
@@ -37,7 +37,7 @@ python3 relay_verifier.py --demo-cost
 
 完整脱敏聊天记录与转账凭证：[https://aibuy.top/risk](https://aibuy.top/risk) · [`docs/LIVE-PAOFU-AND-RELAY-BLACKLIST.md`](docs/LIVE-PAOFU-AND-RELAY-BLACKLIST.md)
 
-## 三、封闭跑付号池实时结算行情（24 家已审核）
+## 三、封闭跑付号池实时结算行情（25 家已审核）
 
 | 跑付台子 | 模型 / 任务 | 结算单价参考 | 汇率 | 状态 |
 | --- | :---: | --- | :---: | :---: |
@@ -58,6 +58,7 @@ python3 relay_verifier.py --demo-cost
 | [腾讯 9002](https://aibuy.top/share/paofu/pf_tencent-9002) | Claude / Coding | 单价 2r/刀 | - | 运行稳定 |
 | [百度](https://aibuy.top/share/paofu/pf_baidu) | Claude / mixed | 单价 2.1r/刀 | 6.7 | 运行稳定 |
 | [美团（袋鼠）](https://aibuy.top/share/paofu/pf_pf-bb42fb) | Gemini / 蒸馏 | 单价 1.9r/刀 | - | 运行稳定 |
+| [饿了么](https://aibuy.top/share/paofu/pf_pf-6a0451) | Gemini / Coding | 单价 1.9r/刀 | 6.8 | 稳定 |
 | [107-3000](https://aibuy.top/share/paofu/pf_107-3000) | Claude / Coding | 单价 1.7r/刀 | - | 运行稳定 |
 | [polo](https://aibuy.top/share/paofu/pf_polo) | Claude / 蒸馏 | 单价 3r/刀 | 6.7 | 运行稳定 |
 | [快赢一号台子](https://aibuy.top/share/paofu/pf_quikwin-1) | Claude / Coding | 单价 1.9r/刀 | 6.7 | 运行稳定 |
