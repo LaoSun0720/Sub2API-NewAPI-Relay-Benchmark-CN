@@ -1,63 +1,71 @@
-# Sub2API / NewAPI / OneAPI 上游选台、账单对账与模型验真手册
+# Sub2API / NewAPI / OneAPI 虚标倍率检测（`billing_units` 1.7×）与跑付黑名单手册
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![实时跑付行情](https://img.shields.io/badge/AIBuy-24家跑付渠道实时行情-0284c7)](https://aibuy.top/paofu)
-[![模型验真导航](https://img.shields.io/badge/AIBuy-15款模型真伪检测工具-16a34a)](https://aibuy.top/tools/model-verification)
+[![实时黑名单](https://img.shields.io/badge/AIBuy-防骗黑名单-4%20条-dc2626)](https://aibuy.top/risk)
+[![跑付行情](https://img.shields.io/badge/AIBuy-跑付号池-24%20家-0284c7)](https://aibuy.top/paofu)
 
-面向自建 **Sub2API / NewAPI / OneAPI** 网关站长、**Claude Code / Cursor / Codex** 重度开发者与企业 API 采购人员的开源实操仓库：
+> 最近自动同步：`2026-12-31 20:03 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
 
-1. **零依赖本机核验脚本 [`relay_verifier.py`](relay_verifier.py)**：纯 Python 标准库编写，无需把生产 API Key 提交给陌生第三方测试网站，直接在本机完成结构化遵循测试、延迟采样，以及「输入 + 输出 + Prompt Cache 读写 + 失败重试损耗」真实综合成本对比。
-2. **11 篇深度对账与防扣量指南（[`docs/`](docs/)）**：涵盖中转站低倍率拆解、5 组可复现模型盲测题、Claude Code 缓存账单核算、DeepSeek R1/V3 首字延迟（TTFT）与吞吐评测、封闭跑付台子邀请准入与结算账本核验。
-3. **实时公开数据源联动**：
-   - 跑付台子 / 上游渠道实时挂牌汇率与稳/掉号社区反馈：https://aibuy.top/paofu
-   - API / Token / 算力源头供需对接看板：https://aibuy.top/
-   - 15 款公开模型真伪与降智检测工具导航：https://aibuy.top/tools/model-verification
-   - 历史跑路中转站与高危收款主体黑名单查询：https://aibuy.top/risk
-   - 在 Claude Code / Cursor 内通过 MCP 直接查行情：https://github.com/LaoSun0720/aibuy-mcp-client
+## 一、10 秒本机检测 Claude API 是否偷乘 `billing_units`（1.69×–1.70×）
 
----
+近期实测发现部分标称 `0.75×` / `1.00×` 的 Claude API 通道在响应 `usage` 中夹带非官方字段 `"unit": "billing_units"`，把 `input_tokens`、`output_tokens` 与缓存计数硬乘 `1.69×–1.70×`——**`max_tokens: 120` 时直接返回 `output_tokens: 204`**（还会骗过 Claude Code 提前触发自动压缩）。
 
-## 一、快速运行本机对账与接口核验工具
-
-无需安装任何第三方依赖（Python 3.10+ 即可）：
+使用本仓库零依赖脚本 [`relay_verifier.py`](relay_verifier.py) 本机直连检测（**密钥绝不经过任何第三方测试网站**）：
 
 ```bash
-# 1. 运行双渠道「输入/输出/缓存读写/失败重试」真实成本对比演示（纯离线计算）：
-python3 relay_verifier.py --demo-cost
-
-# 2. 对指定 OpenAI 兼容网关（NewAPI / OneAPI / Sub2API）做本机探针（密钥仅发往你指定的 base-url）：
-python3 relay_verifier.py \
-  --base-url https://your-gateway.example.com/v1 \
+# 检测 Anthropic / Claude 兼容接口是否存在 max_tokens 越限与 billing_units 虚标放大：
+python3 relay_verifier.py --check-inflation \
+  --base-url https://your-gateway.example.com \
   --api-key sk-xxxx \
-  --model claude-sonnet-4-20250514 \
-  --runs 3
+  --model claude-sonnet-4-6
+
+# 离线对比「真实 1× 官方价」vs「标称 0.75× 但偷乘 1.7× 虚标通道」总账单：
+python3 relay_verifier.py --demo-cost
 ```
 
----
+- 完整图文教程与复现铁证：[https://aibuy.top/guides/claude-api-billing-units-multiplier-check.html](https://aibuy.top/guides/claude-api-billing-units-multiplier-check.html)
+- 15 款公开模型真伪检测工具导航：[https://aibuy.top/tools/model-verification](https://aibuy.top/tools/model-verification)
 
-## 二、API 网关对账、模型盲测与跑付选台专题目录
+## 二、已人工核验的虚标 / 跑路 / 黑号黑名单（实时同步）
 
-| 编号 | 专题指南 | 仓库 Markdown | 在线排版阅读（含结构化 FAQ） |
-| :---: | :--- | :---: | :---: |
-| 09 | API 中转站的低倍率怎么算账？把输入、输出、缓存和重试拆开看 | [阅读](docs/09-api-billing-multiplier.md) | [网页版 ↗](https://aibuy.top/guides/09-api-billing-multiplier.html) |
-| 10 | 怀疑 API 中转换了模型？五组可复现盲测题与十五款公开验真工具 | [阅读](docs/10-model-blind-tests.md) | [网页版 ↗](https://aibuy.top/guides/10-model-blind-tests.html) |
-| 11 | Claude Code 的缓存到底省了多少？从一次代码审查算到整周 API 账单 | [阅读](docs/11-claude-code-cache-cost.md) | [网页版 ↗](https://aibuy.top/guides/11-claude-code-cache-cost.html) |
-| 12 | DeepSeek 官方 API、云厂商托管与第三方渠道怎么选？拆开测首字延迟和吞吐量 | [阅读](docs/12-deepseek-ttft-throughput.md) | [网页版 ↗](https://aibuy.top/guides/12-deepseek-ttft-throughput.html) |
-| 13 | OpenAI API 转接、网页会话转接与混合资源池，企业数据会经过谁？ | [阅读](docs/13-openai-api-data-boundaries.md) | [网页版 ↗](https://aibuy.top/guides/13-openai-api-data-boundaries.html) |
-| 14 | NewAPI、OneAPI 自用网关接好以后，怎样验收上游稳定性和账单 | [阅读](docs/14-gateway-reconciliation.md) | [网页版 ↗](https://aibuy.top/guides/14-gateway-reconciliation.html) |
-| 15 | 模型测试站要求填写 API Key，能给吗？开发者提交前检查与泄露处置清单 | [阅读](docs/15-api-key-test-safety.md) | [网页版 ↗](https://aibuy.top/guides/15-api-key-test-safety.html) |
-| 16 | 企业采购 AI API，报价方、收款方、履约方、退款方怎样逐一核验？ | [阅读](docs/16-enterprise-api-procurement.md) | [网页版 ↗](https://aibuy.top/guides/16-enterprise-api-procurement.html) |
-| 18 | 上游 AI 渠道为什么不开放注册，邀请准入和结算账期怎么核对 | [阅读](docs/18-channel-admission.md) | [网页版 ↗](https://aibuy.top/guides/18-channel-admission.html) |
-| 19 | AI 算力与订阅资源的结算账本，单价、有效计量与中断损耗怎么算 | [阅读](docs/19-settlement-ledger.md) | [网页版 ↗](https://aibuy.top/guides/19-settlement-ledger.html) |
-| 20 | 微信群和 Telegram 群询价为什么越问越贵，附 AI 供需看板询价模板 | [阅读](docs/20-structured-inquiry.md) | [网页版 ↗](https://aibuy.top/guides/20-structured-inquiry.html) |
-| 特辑 | 搭完 Sub2API / NewAPI 后去哪找稳定跑付渠道？牌价与流速净收益测算 | — | [网页版 ↗](https://aibuy.top/guides/sub2api-newapi-paofu-channels.html) |
-| 特辑 | 跑付台子官网为什么没有注册入口？一级代理开户与结算防扣量清单 | — | [网页版 ↗](https://aibuy.top/guides/paofu-account-opening.html) |
+| 涉事域名 / 账号 | 核验摘要 | 金额 | 档案 |
+| --- | --- | :---: | :---: |
+| `zl.lingxuapi.com` | LXAI（zl.lingxuapi.com / QQ 646244428）Claude 暗乘 1.70× 假 Token 偷倍… | ¥149.75 | [证据 ↗](https://aibuy.top/share/risk/64) |
+| `2447728213` | QQ 2447728213 打包售卖 11 个所谓“二验”ChatGPT 账号（¥55），大量无换绑资格或已过期且拒不退款 | ¥55.00 | [证据 ↗](https://aibuy.top/share/risk/63) |
+| `zH201__1` | “郝难人AI / 自动化凯哥”承诺随便退却偷改按次计费，拖延换 Sub2API 后注销拉黑跑路 | ¥20 | [证据 ↗](https://aibuy.top/share/risk/46) |
+| `ai.max66.xyz` | MaxAI / MaxAPI（ai.max66.xyz / lingzhan.xyz）虚假宣传自部署、涨价拒退、全员禁言且 4… | ¥388 | [证据 ↗](https://aibuy.top/share/risk/45) |
 
----
+完整脱敏聊天记录与转账凭证：[https://aibuy.top/risk](https://aibuy.top/risk) · [`docs/LIVE-PAOFU-AND-RELAY-BLACKLIST.md`](docs/LIVE-PAOFU-AND-RELAY-BLACKLIST.md)
 
-## 三、关联开源数据与工具仓库
+## 三、封闭跑付号池实时结算行情（24 家已审核）
 
-- **每 6 小时自动同步 AI 订阅去噪底价 + 跑付行情 + 防骗黑名单总库**：https://github.com/LaoSun0720/AI-Price-And-Blacklist-CN
-- **AIBuy 官方 MCP Server & 客户端工具包（75 个远程 OAuth 2.1 工具 + 本地免登录 `FastMCP`）**：https://github.com/LaoSun0720/aibuy-mcp-client
-- **2026 中文 AI 订阅买号/代充避坑与野卡停服替代手册**：https://github.com/LaoSun0720/AI-Subscription-Buying-Guide-CN
-- **全部 27 篇静态采购与风控指南总目录**：https://aibuy.top/guides/
+| 跑付台子 | 模型 / 任务 | 结算单价参考 | 汇率 | 状态 |
+| --- | :---: | --- | :---: | :---: |
+| [tmd](https://aibuy.top/share/paofu/pf_tmd) | Claude / 速刷 | 带F 4.5r/刀 · 不带F 4.1r/刀 | - | 推荐 · 速刷有量 |
+| [173-18088](https://aibuy.top/share/paofu/pf_173-18088) | Claude / Coding | 单价 1.6r/刀 | 6.7 | 观察 · 求稳可试 |
+| [never](https://aibuy.top/share/paofu/pf_never) | Gemini / 蒸馏 | 带F 1.3r/刀 · 不带F 0.8r/刀 | 6.7 | 量价均衡 |
+| [supper](https://aibuy.top/share/paofu/pf_supper) | Claude / 蒸馏 | 单价 3.9r/刀 | - | 高单价 |
+| [G1](https://aibuy.top/share/paofu/pf_g1) | Gemini / 蒸馏 | 单价 1.7r/刀 | - | 量大 · 阶梯高价 |
+| [量序云](https://aibuy.top/share/paofu/pf_pf-1796652310) | Gemini / 蒸馏 | 带F 1.3r/刀 · 不带F 0.8r/刀 | - | 刷得最快 |
+| [闪电](https://aibuy.top/share/paofu/pf_shandian) | Claude / 蒸馏 | 单价 3.5r/刀 | 6.75 | 高单价 · 只打O |
+| [S1](https://aibuy.top/share/paofu/pf_s1) | Claude / 蒸馏 | 带F 2.5r/刀 · 不带F 2.1r/刀 | 6.7 | 运行稳定 |
+| [202-8098](https://aibuy.top/share/paofu/pf_202-8098) | Claude / 速刷 | 单价 2.8r/刀 | 6.75 | 速刷高价 |
+| [熊猫](https://aibuy.top/share/paofu/pf_panda) | Claude / Coding | 单价 1.9r/刀 | - | 运行稳定 |
+| [d5](https://aibuy.top/share/paofu/pf_d5) | Claude / Coding | 单价 2.4r/刀 | 6.75 | 运行稳定 |
+| [upcc](https://aibuy.top/share/paofu/pf_upcc) | Claude / Coding | 单价 2.3r/刀 | - | 运行稳定 |
+| [F2](https://aibuy.top/share/paofu/pf_f2) | Claude / 蒸馏 | 带F 2.3r/刀 · 不带F 1.6r/刀 | 6.7 | 运行稳定 |
+| [suphive](https://aibuy.top/share/paofu/pf_suphive) | Claude / Coding | 单价 3.1r/刀 | - | 运行稳定 |
+| [腾讯 9002](https://aibuy.top/share/paofu/pf_tencent-9002) | Claude / Coding | 单价 2r/刀 | - | 运行稳定 |
+| [百度](https://aibuy.top/share/paofu/pf_baidu) | Claude / mixed | 单价 2.1r/刀 | 6.7 | 运行稳定 |
+| [美团（袋鼠）](https://aibuy.top/share/paofu/pf_pf-bb42fb) | Gemini / 蒸馏 | 单价 1.9r/刀 | - | 运行稳定 |
+| [107-3000](https://aibuy.top/share/paofu/pf_107-3000) | Claude / Coding | 单价 1.7r/刀 | - | 运行稳定 |
+| [polo](https://aibuy.top/share/paofu/pf_polo) | Claude / 蒸馏 | 单价 3r/刀 | 6.7 | 运行稳定 |
+| [快赢一号台子](https://aibuy.top/share/paofu/pf_quikwin-1) | Claude / Coding | 单价 1.9r/刀 | 6.7 | 运行稳定 |
+| [快赢二号台子](https://aibuy.top/share/paofu/pf_quikwin-2) | Claude / Coding | 单价 1.9r/刀 | 6.7 | 运行稳定 |
+| [快赢三号台子](https://aibuy.top/share/paofu/pf_quikwin-3) | Claude / Coding | 单价 1.9r/刀 | 6.7 | 运行稳定 |
+| [004](https://aibuy.top/share/paofu/pf_004) | Claude / mixed | 单价 1.6r/刀 | 6.7 | 运行稳定 |
+| [S2](https://aibuy.top/share/paofu/pf_s2) | Claude / Coding | 单价 1.5r/刀 | 6.7 | 运行稳定 |
+
+- 实时跑付稳/掉号投票与每日情报：[https://aibuy.top/paofu](https://aibuy.top/paofu)
+- AI 订阅与发卡实时去噪底价：[https://aibuy.top/deals](https://aibuy.top/deals)
+- Claude Code / Cursor / Desktop 一键接入 MCP：[https://mcp.aibuy.top/download](https://mcp.aibuy.top/download)
