@@ -4,7 +4,7 @@
 [![实时黑名单](https://img.shields.io/badge/AIBuy-防骗黑名单-4%20条-dc2626)](https://aibuy.top/risk)
 [![跑付行情](https://img.shields.io/badge/AIBuy-跑付号池-25%20家-0284c7)](https://aibuy.top/paofu)
 
-> 最近自动同步：`2027-01-01 00:15 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
+> 最近自动同步：`2027-01-02 00:37 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
 
 ## 一、10 秒本机检测 Claude API 是否偷乘 `billing_units`（1.69×–1.70×）
 
@@ -70,3 +70,16 @@ python3 relay_verifier.py --demo-cost
 - 实时跑付稳/掉号投票与每日情报：[https://aibuy.top/paofu](https://aibuy.top/paofu)
 - AI 订阅与发卡实时去噪底价：[https://aibuy.top/deals](https://aibuy.top/deals)
 - Claude Code / Cursor / Desktop 一键接入 MCP：[https://mcp.aibuy.top/download](https://mcp.aibuy.top/download)
+
+## 🧰 AIBuy 2027 开源工具与数据矩阵
+
+| 仓库 | 类型 | 核心用途 | 在线入口 |
+| :--- | :--- | :--- | :--- |
+| [**AI-Price-And-Blacklist-CN**](https://github.com/LaoSun0720/AI-Price-And-Blacklist-CN) | 每日数据 | 145+ 规格去噪底价、跑付牌价与防骗黑名单（每 6 小时同步） | [aibuy.top/deals](https://aibuy.top/deals) |
+| [**Local-2FA-TOTP-Vault-CN**](https://github.com/LaoSun0720/Local-2FA-TOTP-Vault-CN) | Web + CLI | 纯前端离线 2FA/TOTP 管理器 + 批量卡密清洗转 Sub2API JSON | [在线打开 ↗](https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/) |
+| [**Claude-Code-Codex-Cursor-Cost-Calculator**](https://github.com/LaoSun0720/Claude-Code-Codex-Cursor-Cost-Calculator) | Web + CLI | 官方 API vs 中转倍率 vs 订阅底价回本计算器（日更行情） | [在线计算 ↗](https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/) |
+| [**AI-Account-Anti-Scam-Verifier-CN**](https://github.com/LaoSun0720/AI-Account-Anti-Scam-Verifier-CN) | Python CLI | 域名/QQ/微信黑名单核验、暗话扫描与下单留证清单 | [aibuy.top/risk](https://aibuy.top/risk) |
+| [**AI-IP-Purity-And-Endpoint-Checker**](https://github.com/LaoSun0720/AI-IP-Purity-And-Endpoint-Checker) | Python CLI | 住宅 IP/ASN 纯净度检测、连通性测速与接码/邮箱/IP 日更底价 | [采购指南 ↗](https://aibuy.top/guides/ai-residential-ip-sms-email-live-price.html) |
+| [**Sub2API-NewAPI-Relay-Benchmark-CN**](https://github.com/LaoSun0720/Sub2API-NewAPI-Relay-Benchmark-CN) | Python 工具 | Claude `billing_units` 1.7× 虚标倍率检测探针与跑付行情 | [核验指南 ↗](https://aibuy.top/guides/claude-api-billing-units-multiplier-check.html) |
+| [**AI-Subscription-Buying-Guide-CN**](https://github.com/LaoSun0720/AI-Subscription-Buying-Guide-CN) | 手册 | 野卡 WildCard 停服替代、买号与防封避坑手册 | [guides/ ↗](https://aibuy.top/guides/) |
+| [**aibuy-mcp-client**](https://github.com/LaoSun0720/aibuy-mcp-client) | MCP Server | OAuth 2.1 + FastMCP 客户端，AI 内直查实时底价与防骗 | [mcp.aibuy.top](https://mcp.aibuy.top) |
