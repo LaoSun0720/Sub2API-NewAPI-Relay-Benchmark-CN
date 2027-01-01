@@ -4,7 +4,7 @@
 [![实时黑名单](https://img.shields.io/badge/AIBuy-防骗黑名单-4%20条-dc2626)](https://aibuy.top/risk)
 [![跑付行情](https://img.shields.io/badge/AIBuy-跑付号池-25%20家-0284c7)](https://aibuy.top/paofu)
 
-> 最近自动同步：`2027-01-02 00:37 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
+> 最近自动同步：`2027-01-02 01:49 CST`（本仓库**不推荐任何第三方廉价 API 中转站**，仅提供开源本机验真工具、已核验诈骗/虚标黑名单与封闭跑付渠道公开行情）。
 
 ## 一、10 秒本机检测 Claude API 是否偷乘 `billing_units`（1.69×–1.70×）
 
@@ -76,6 +76,7 @@ python3 relay_verifier.py --demo-cost
 | 仓库 | 类型 | 核心用途 | 在线入口 |
 | :--- | :--- | :--- | :--- |
 | [**AI-Price-And-Blacklist-CN**](https://github.com/LaoSun0720/AI-Price-And-Blacklist-CN) | 每日数据 | 145+ 规格去噪底价、跑付牌价与防骗黑名单（每 6 小时同步） | [aibuy.top/deals](https://aibuy.top/deals) |
+| [**AI-CLI-Config-Studio**](https://github.com/LaoSun0720/AI-CLI-Config-Studio) | Web + CLI | ConfigDeck — Claude Code / Codex / Gemini CLI / Cursor 配置与中转切换台 | [在线配置 ↗](https://laosun0720.github.io/AI-CLI-Config-Studio/) |
 | [**Local-2FA-TOTP-Vault-CN**](https://github.com/LaoSun0720/Local-2FA-TOTP-Vault-CN) | Web + CLI | 纯前端离线 2FA/TOTP 管理器 + 批量卡密清洗转 Sub2API JSON | [在线打开 ↗](https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/) |
 | [**Claude-Code-Codex-Cursor-Cost-Calculator**](https://github.com/LaoSun0720/Claude-Code-Codex-Cursor-Cost-Calculator) | Web + CLI | 官方 API vs 中转倍率 vs 订阅底价回本计算器（日更行情） | [在线计算 ↗](https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/) |
 | [**AI-Account-Anti-Scam-Verifier-CN**](https://github.com/LaoSun0720/AI-Account-Anti-Scam-Verifier-CN) | Python CLI | 域名/QQ/微信黑名单核验、暗话扫描与下单留证清单 | [aibuy.top/risk](https://aibuy.top/risk) |
